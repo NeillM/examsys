@@ -199,7 +199,11 @@ if (isset($papers_tmp)) {
 $objsBySession = [];
 foreach ($papers as $p_id => $paper) {
     $moduleIDs = Paper_utils::get_modules($paperID, $mysqli);
-    $objsBySession[$p_id] = getObjectives($moduleIDs, $paper['session'], $p_id, $paper['questionID'], $mysqli);
+    try {
+        $objsBySession[$p_id] = getObjectives($moduleIDs, $paper['session'], $p_id, $paper['questionID'], $mysqli);
+    } catch (ObjectivesTimeout) {
+        $objsBySession[$p_id] = 'error';
+    }
 }
 
 $n = 0;

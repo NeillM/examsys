@@ -425,8 +425,14 @@ if ($properties->get_paper_type() == \assessment::TYPE_SUMMATIVE) {
         $objIDs = [];
 
         $moduleIDs = Paper_utils::get_modules($paperID, $mysqli);
-        $objsBySession = getObjectives($moduleIDs, $tmp_session, $paperID, $tmp_question_list, $mysqli);
-        $has_objective_error = ($objsBySession === 'error');
+
+        $has_objective_error = false;
+        try {
+            $objsBySession = getObjectives($moduleIDs, $tmp_session, $paperID, $tmp_question_list, $mysqli);
+        } catch (ObjectivesTimeout) {
+            // The objectives were slow to load.
+            $has_objective_error = true;
+        }
 
         if (!$has_objective_error) {
             foreach ($objsBySession as $moduleCode) {

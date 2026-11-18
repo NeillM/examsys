@@ -61,7 +61,12 @@ QUERY;
         $q_id = '';
     }
 
-    $objsByModuleSession = getObjectives($modules_array, $session, $paper_id, $q_id, $db);
+    try {
+        $objsByModuleSession = getObjectives($modules_array, $session, $paper_id, $q_id, $db);
+    } catch (ObjectivesTimeout) {
+        // The objectives were slow to load.
+        $objsByModuleSession = [];
+    }
 
     if (isset($objsByModuleSession['none_of_the_above'])) {
         $none_of_the_above = $objsByModuleSession['none_of_the_above'];
@@ -424,7 +429,12 @@ function getObjectives($thisModuleid, $session, $paperID, $questionID, $db, $sco
 function getObjectivesByMapping($thisModuleid, $session, $paperID, $questionID, $db)
 {
 
-    $objsBySession = getObjectives($thisModuleid, $session, $paperID, $questionID, $db);
+    try {
+        $objsBySession = getObjectives($thisModuleid, $session, $paperID, $questionID, $db);
+    } catch (ObjectivesTimeout $e) {
+        // The objectives were slow to load.
+        $objsBySession = [];
+    }
     $objsByMapping = [];
 
     if (isset($objsBySession['none_of_the_above']['mapped']) and $objsBySession['none_of_the_above']['mapped'] == 1) {

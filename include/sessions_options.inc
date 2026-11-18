@@ -44,7 +44,12 @@ if ($vle_api != '') {
 } else {
     require_once '../include/mapping.inc';
     $modules_array = [$idMod => $module_code];
-    $objsBySession = getObjectives($modules_array, $session, '', '', $mysqli, 'all');
+    try {
+        $objsBySession = getObjectives($modules_array, $session, '', '', $mysqli, 'all');
+    } catch (ObjectivesTimeout) {
+        // The objectives were slow to load.
+        $objsBySession = [];
+    }
 }
 ?>
 

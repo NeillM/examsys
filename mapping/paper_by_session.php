@@ -153,8 +153,9 @@ while ($result->fetch()) {
         }
         $ul_start = false;
         $moduleIDs = Paper_utils::get_modules($paperID, $mysqli);
-        $objsBySession = getObjectives($moduleIDs, $session, $paperID, $questionID_list, $mysqli);
-        if ($objsBySession == 'error') {
+        try {
+            $objsBySession = getObjectives($moduleIDs, $session, $paperID, $questionID_list, $mysqli);
+        } catch (ObjectivesTimeout) {
             ?>
       <table border="0" cellpadding="0" cellspacing="0" style="width:100%">
         <tr>

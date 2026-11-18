@@ -18,3 +18,4 @@
 $string['copy'] = 'Copy Objectives';
 $string['problem'] = 'Sorry, there was a problem copying your objectives please review the following error(s) and try again:';
 $string['error'] = 'Error';
+$string['objectives_timeout'] = 'The connection to the curriculum mapping system timed out. Please contact the support team for assistance.';
