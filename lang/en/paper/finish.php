@@ -17,6 +17,7 @@
 
 require_once dirname(__DIR__, 3) . '/lang/' . $language . '/include/paper_security.php';
 require_once dirname(__DIR__, 3) . '/lang/' . $language . '/question/sct_shared.php';
+require_once dirname(__DIR__, 3) . '/lang/' . $language . '/errors/mapping.php';
 
 $string['question'] = 'Question';
 $string['norights'] = 'You do not have rights to see this paper.';

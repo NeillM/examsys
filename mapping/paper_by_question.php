@@ -249,7 +249,9 @@ if ($folderID != '') {
             //output mappings
             echo "<tr><td colspan=\"2\">&nbsp;</td><td>\n";
             $sessiontitle = '';
-            if (count($objByModule) > 0) {
+            if (!empty($objByModule['error'])) {
+                echo '<ul><img src="../artwork/exclamation_64.png" width="12" height="11" role="presentation" /> ' . $string['cannont_connect_to_objectives'] . '</ul>';
+            } else if (count($objByModule) > 0) {
                 if (isset($objByModule['none_of_the_above']['mapped']) and $objByModule['none_of_the_above']['mapped'] == 1) {
                     echo "<ul class=\"$class\" style=\"list-style-type:none; margin-left:10px; padding:0px\">\n<li style=\"padding-left:10px; color:red; background-image:url(../artwork/small_yellow_warning_icon.gif); background-repeat:no-repeat\">&nbsp;" . $string['questiononnotmap'] . "</li></ul>\n";
                 } else {

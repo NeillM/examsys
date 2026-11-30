@@ -541,7 +541,7 @@ if ($copytype == 'paperonly') {        // Copy the paper only!
         try {
             $old_course = getObjectives($moduleIDs, $calendar_year, $paperid, '', $mysqli);
             $new_course = getObjectives($moduleIDs, $new_calendar_year, $paperid, '', $mysqli);
-        } catch (ObjectivesTimeout $e) {
+        } catch (ObjectivesTimeout) {
             $old_course = [];
             $new_course = [];
         }

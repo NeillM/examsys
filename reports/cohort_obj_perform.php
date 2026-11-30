@@ -123,6 +123,9 @@ if ($student_no == 0) {
 
 if (count($objByModule) == 0) {
       echo '</table>' . $notice->info_strip($string['msg2'], 100);
+} else if (!empty($objByModule['error'])) {
+    // Could not connect to the objectives' system.
+    echo '</table>' . $notice->info_strip($string['cannont_connect_to_objectives'], 100);
 } else {
     foreach ($objByModule as $module => $mappings) {
         foreach ($mappings as $id => $mappingData) {

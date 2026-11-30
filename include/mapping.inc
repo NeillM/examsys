@@ -61,11 +61,13 @@ QUERY;
         $q_id = '';
     }
 
+    $objectives_connection_error = false;
     try {
         $objsByModuleSession = getObjectives($modules_array, $session, $paper_id, $q_id, $db);
     } catch (ObjectivesTimeout) {
         // The objectives were slow to load.
         $objsByModuleSession = [];
+        $objectives_connection_error = true;
     }
 
     if (isset($objsByModuleSession['none_of_the_above'])) {
@@ -74,6 +76,12 @@ QUERY;
     }
 
     $html = '';
+
+    if ($objectives_connection_error) {
+        $html .= <<<HTML
+        <div class="redwarn"><img src="../../artwork/exclamation_64.png" width="32" height="32"  role="presentation" /> {$string['cannont_connect_to_objectives']}</div>
+HTML;
+    }
 
     foreach ($objsByModuleSession as $moduleid => $objsBySession) {
         $tmp = array_flip($modules_array);
@@ -431,9 +439,9 @@ function getObjectivesByMapping($thisModuleid, $session, $paperID, $questionID, 
 
     try {
         $objsBySession = getObjectives($thisModuleid, $session, $paperID, $questionID, $db);
-    } catch (ObjectivesTimeout $e) {
+    } catch (ObjectivesTimeout) {
         // The objectives were slow to load.
-        $objsBySession = [];
+        return ['error' => true];
     }
     $objsByMapping = [];
 

@@ -118,6 +118,7 @@ function getPaper($paperID)
 
   <link rel="stylesheet" type="text/css" href="../css/body.css" />
   <link rel="stylesheet" type="text/css" href="../css/header.css" />
+  <link rel="stylesheet" type="text/css" href="../css/warnings.css" />
   <link rel="stylesheet" type="text/css" href="../css/tabs.css" />
   <link rel="stylesheet" type="text/css" href="../css/mapping.css" />
 
@@ -197,12 +198,14 @@ if (isset($papers_tmp)) {
 }
 
 $objsBySession = [];
+$objectives_connection_error = false;
 foreach ($papers as $p_id => $paper) {
     $moduleIDs = Paper_utils::get_modules($paperID, $mysqli);
     try {
         $objsBySession[$p_id] = getObjectives($moduleIDs, $paper['session'], $p_id, $paper['questionID'], $mysqli);
     } catch (ObjectivesTimeout) {
         $objsBySession[$p_id] = 'error';
+        $objectives_connection_error = true;
     }
 }
 
@@ -253,6 +256,10 @@ foreach ($objsBySession as $p_id => $module) {
             }
         }
     }
+}
+
+if ($objectives_connection_error) {
+    echo '<div class="redwarn"><img src="../artwork/exclamation_red_bg.png" width="32" height="32" role="presentation" /> ' . $string['cannont_connect_to_objectives'] . '</div>';
 }
 
 //display
