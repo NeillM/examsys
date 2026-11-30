@@ -163,6 +163,15 @@ while ($result->fetch()) {
           <td class="redwarn">Error connecting to the curriculum mapping system.</td>
         </tr>
       </table>
+      <?php
+        // Dataset.
+        $render = new render($configObject);
+        $miscdataset['name'] = 'dataset';
+        $miscdataset['attributes']['paper'] = $paperID;
+        $miscdataset['attributes']['folder'] = $folderID;
+        $miscdataset['attributes']['module'] = $moduleID;
+        $render->render($miscdataset, [], 'dataset.html');
+      ?>
       </body>
       </html>
             <?php
