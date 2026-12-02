@@ -95,8 +95,8 @@ function getCohortData(
     // Get order of the class.
     if ($paper_type == \assessment::TYPE_FORMATIVE) {
         if ($users_on_modules != '') {
-            $student_modules_sql1 = " AND userID IN ($users_on_modules)";
-            $student_modules_sql2 = " AND userID IN ($users_on_modules)";
+            $student_modules_sql1 = " AND lm.userID IN ($users_on_modules)";
+            $student_modules_sql2 = " AND lm.userID IN ($users_on_modules)";
         } else {
             $student_modules_sql1 = '';
             $student_modules_sql2 = '';
