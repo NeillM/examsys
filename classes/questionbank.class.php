@@ -280,7 +280,12 @@ class QuestionBank
         }
 
         foreach ($all_years as $ac_year) {
-            $obs = getObjectives([$this->idMod => $this->module_id], $ac_year, '', '', $this->db);
+            try {
+                $obs = getObjectives([$this->idMod => $this->module_id], $ac_year, '', '', $this->db);
+            } catch (ObjectivesTimeout) {
+                // The objectives were slow to load.
+                $obs = [];
+            }
 
             if (is_array($obs) and isset($obs[$this->module_id])) {
                 foreach ($obs[$this->module_id] as $session) {

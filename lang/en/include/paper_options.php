@@ -17,6 +17,7 @@
 
 require '../lang/' . $language . '/include/question_types.php';
 require '../lang/' . $language . '/include/paper_types.php';
+require '../lang/' . $language . '/errors/mapping.php';
 
 $string['papertasks'] = 'Paper Tasks';
 $string['testpreview'] = 'Test & Preview';

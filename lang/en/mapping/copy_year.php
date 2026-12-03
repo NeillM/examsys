@@ -15,6 +15,9 @@
 // You should have received a copy of the GNU General Public License
 // along with ExamSys.  If not, see <http://www.gnu.org/licenses/>.
 
+require $configObject->get('cfg_web_root') . 'lang/' . $language . '/errors/mapping.php';
+
 $string['copy'] = 'Copy Objectives';
 $string['problem'] = 'Sorry, there was a problem copying your objectives please review the following error(s) and try again:';
 $string['error'] = 'Error';
+$string['objectives_timeout'] = 'The connection to the curriculum mapping system timed out. Please contact the support team for assistance.';

@@ -38,7 +38,13 @@ if (empty($_POST['source_y']) or empty($_POST['dest_y']) or empty($_POST['module
 
     $module_code = module_utils::get_moduleid_from_id($_POST['moduleID'], $mysqli);
     $modules_array = [$_POST['moduleID'] => $module_code];
-    $objectives = getObjectives($modules_array, $_POST['source_y'], '', '', $mysqli);
+    try {
+        $objectives = getObjectives($modules_array, $_POST['source_y'], '', '', $mysqli);
+    } catch (ObjectivesTimeout) {
+        // The objectives were slow to load.
+        $objectives = [];
+        $errors[] =  $string['objectives_timeout'];
+    }
     try {
         copyObjectives($objectives, $_POST['moduleID'], $module_code, $_POST['dest_y'], $mysqli);
     } catch (Exception) {

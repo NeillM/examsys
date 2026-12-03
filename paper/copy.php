@@ -139,8 +139,13 @@ if ($copytype == 'paperonly') {        // Copy the paper only!
             $result->close();
         } else {
             // We are copying between sessions we need to check for changed sessions/objectives
-            $old_course = getObjectives($moduleIDs, $calendar_year, $paperid, '', $mysqli);
-            $new_course = getObjectives($moduleIDs, $new_calendar_year, $paperid, '', $mysqli);
+            try {
+                $old_course = getObjectives($moduleIDs, $calendar_year, $paperid, '', $mysqli);
+                $new_course = getObjectives($moduleIDs, $new_calendar_year, $paperid, '', $mysqli);
+            } catch (ObjectivesTimeout) {
+                $old_course = [];
+                $new_course = [];
+            }
             if (count($old_course) > 0 and count($new_course) > 0) {
                 $mappings_copy_objID = Paper_utils::copy_between_sessions($old_course, $new_course);
                 //Copy the objectives for each session where the objective still exists
@@ -533,8 +538,13 @@ if ($copytype == 'paperonly') {        // Copy the paper only!
         }
     } else {
         // We are copying between sessions we need to check for changed sessions/objectives
-        $old_course = getObjectives($moduleIDs, $calendar_year, $paperid, '', $mysqli);
-        $new_course = getObjectives($moduleIDs, $new_calendar_year, $paperid, '', $mysqli);
+        try {
+            $old_course = getObjectives($moduleIDs, $calendar_year, $paperid, '', $mysqli);
+            $new_course = getObjectives($moduleIDs, $new_calendar_year, $paperid, '', $mysqli);
+        } catch (ObjectivesTimeout) {
+            $old_course = [];
+            $new_course = [];
+        }
         if (count($old_course) > 0 and count($new_course) > 0) {
             $mappings_copy_objID = Paper_utils::copy_between_sessions($old_course, $new_course);
 

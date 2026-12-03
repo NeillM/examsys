@@ -266,7 +266,10 @@ $textsize -= 10;
 
     unset($objByModule['none_of_the_above']);
 
-    if (count($objByModule) > 0) {
+    if (!empty($objByModule['errors'])) {
+        echo '<tr><td class="redwarn" style="width:100%; height:30px; padding-left:10px">' . $string['cannont_connect_to_objectives'] . "</td></tr></table>\n</body>\n</html>\n";
+        exit;
+    } else if (count($objByModule) > 0) {
         foreach ($objByModule as $module => $mappings) {
             foreach ($mappings as $id => $mappingData) {
                 if ($mappingData['session']['class_code'] != '') {

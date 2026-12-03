@@ -153,15 +153,25 @@ while ($result->fetch()) {
         }
         $ul_start = false;
         $moduleIDs = Paper_utils::get_modules($paperID, $mysqli);
-        $objsBySession = getObjectives($moduleIDs, $session, $paperID, $questionID_list, $mysqli);
-        if ($objsBySession == 'error') {
+        try {
+            $objsBySession = getObjectives($moduleIDs, $session, $paperID, $questionID_list, $mysqli);
+        } catch (ObjectivesTimeout) {
             ?>
       <table border="0" cellpadding="0" cellspacing="0" style="width:100%">
         <tr>
-          <td class="redwarn" style="width:40px; line-height:0"><img src="../artwork/exclamation_red_bg.png" width="32" height="32" alt="Warning" /></td>
-          <td class="redwarn">Error connecting to the curriculum mapping system.</td>
+          <td class="redwarn" style="width:40px; line-height:0"><img src="../artwork/exclamation_red_bg.png" width="32" height="32" role="presentation" /></td>
+          <td class="redwarn"><?php echo $string['cannont_connect_to_objectives'] ?></td>
         </tr>
       </table>
+                <?php
+                // Dataset.
+                $render = new render($configObject);
+                $miscdataset['name'] = 'dataset';
+                $miscdataset['attributes']['paper'] = $paperID;
+                $miscdataset['attributes']['folder'] = $folderID;
+                $miscdataset['attributes']['module'] = $moduleID;
+                $render->render($miscdataset, [], 'dataset.html');
+                ?>
       </body>
       </html>
             <?php

@@ -2864,7 +2864,9 @@ function display_mapped_objectives($moduleID, $calendar_year, $paperID, $q_id, $
 
     if ($display_objectives == 1 and $q_type != 'info' and $q_type != 'likert') {
         $objByModule = getObjectivesByMapping($moduleID, $calendar_year, $paperID, $q_id, $db);
-        if (count($objByModule) > 0) {
+        if (!empty($objByModule['error'])) {
+            $html .= '<ul><li><img src="../artwork/exclamation_64.png" width="11" height="11" role="presentation" />' . $string['cannont_connect_to_objectives'] . '</li></ul>';
+        } else if (count($objByModule) > 0) {
             $html .= "<br />\n<div class=\"objH\">" . $string['learningobjectives'] . "</div>\n<ul>\n";
             foreach ($moduleID as $thisIdMod => $thisModuleid) {
                 if (isset($objByModule[$thisModuleid])) {
